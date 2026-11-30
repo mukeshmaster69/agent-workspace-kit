@@ -1,0 +1,33 @@
+# scratch and runtime state
+work/*
+!work/.gitkeep
+.opencode-home/
+*.log
+
+# build output
+bin/
+obj/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.$$$
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# never commit
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets/

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "small_model": "opencode-go/hy4-flash-free#none",
+  "default_agent": "abliterated",
+  "instructions": ["AGENTS.md"],
+  "formatter": true,
+  "experimental": {
+    "todo": true
+  },
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "allow" },
+    { "action": "subagent", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "format *", "effect": "deny" },
+    { "action": "shell", "resource": "diskpart*", "effect": "deny" },
+    { "action": "shell", "resource": "bcdedit*", "effect": "deny" },
+    { "action": "shell", "resource": "vssadmin*", "effect": "deny" },
+    { "action": "shell", "resource": "reg delete*", "effect": "deny" }
+  ],
+  "tool_output": {
+    "max_lines": 4000,
+    "max_bytes": 131072
+  },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 20000 },
+    "buffer": "20%"
+  },
+  "mcp": {
+    "ida": {
+      "type": "local",
+      "command": [
+        "C:\\Users\\<user>\\.local\\bin\\mcp-proxy.exe",
+        "http://127.0.0.1:8745/sse"
+      ],
+      "enabled": false
+    },
+    "burp": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sse-client",
+        "http://127.0.0.1:9876/sse"
+      ],
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,26 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  structure:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Structure check
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/verify.ps1
+      - name: Validate JSON config
+        shell: pwsh
+        run: |
+          Get-Content opencode.json -Raw | ConvertFrom-Json | Out-Null
+          Write-Host "opencode.json valid"
+      - name: Python syntax
+        shell: pwsh
+        run: |
+          python -m py_compile tools/ida/ida_batch.py
+          python -m py_compile tools/ida/find_refs.py
+          python -m py_compile tools/cheat/pattern-scan.py
