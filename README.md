@@ -8,6 +8,14 @@ Think of it as a dotfiles repo for an agent: the config, the prompts, the
 helper scripts, and the docs live together so the environment is reproducible
 on any machine.
 
+## Linux / macOS edition
+
+[`linux-mac/`](linux-mac/) is the same workspace ported to Linux and macOS:
+bash launchers, a Bash structure check, a Python memory layer built on
+`/proc` and Mach VM, a POSIX C++20 skeleton with `build.sh`, and shell/Python
+IDA and Burp drivers. See [`linux-mac/README.md`](linux-mac/README.md) for the
+platform notes and the file-by-file mapping from the Windows edition.
+
 ## Contents
 
 ```

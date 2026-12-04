@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "game": "Example Game",
+  "module": "example-game",
+  "build": "1.0.0",
+  "timestamp": "2026-11-29T00:00:00Z",
+  "captured_by": "tools/mem (mem.py) + tools/cheat/pattern-scan.py",
+  "notes": "Offsets are RVAs from the module base. Replace the illustrative numbers with values recovered from the live process; the signature fallbacks are what keep the table usable across a repack.",
+  "module_base_example": "0x7FF7D15F0000",
+  "image_size": 499712,
+  "offsets": {
+    "entity_list": {
+      "rva": "0x02A1B3C0",
+      "type": "pointer",
+      "points_to": "entity array base",
+      "signature": "48 8B 05 ?? ?? ?? ?? 48 8B 0C C8 48 85 C9 74 ??",
+      "signature_kind": "rip_relative",
+      "disp_offset": 3,
+      "instr_length": 7,
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "entity_count": {
+      "rva": "0x02A1B3D0",
+      "type": "int32",
+      "notes": "live slot count, clamped to 256 by the consumer",
+      "signature": "8B 05 ?? ?? ?? ?? 3B C8 7D ?? 48 8B",
+      "signature_kind": "rip_relative",
+      "disp_offset": 2,
+      "instr_length": 6,
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "local_player": {
+      "rva": "0x02A1B3C8",
+      "type": "pointer",
+      "points_to": "local player entity",
+      "signature": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ??",
+      "signature_kind": "rip_relative",
+      "disp_offset": 3,
+      "instr_length": 7,
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "entity_stride": {
+      "rva": "0x1D0",
+      "type": "size",
+      "notes": "bytes between entity-array slots",
+      "signature": null,
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "health": {
+      "rva": "0x0F8",
+      "type": "int32",
+      "notes": "relative to an entity pointer; observed range 0..1000",
+      "signature": "89 81 ?? ?? ?? ?? C3",
+      "signature_kind": "absolute",
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "team": {
+      "rva": "0x0FC",
+      "type": "int32",
+      "notes": "relative to an entity pointer",
+      "signature": null,
+      "last_verified": "2026-11-29T00:00:00Z"
+    },
+    "position": {
+      "rva": "0x140",
+      "type": "float[3]",
+      "notes": "relative to an entity pointer; x, y, z",
+      "signature": null,
+      "last_verified": "2026-11-29T00:00:00Z"
+    }
+  },
+  "signatures": [
+    {
+      "name": "entity_list",
+      "pattern": "48 8B 05 ?? ?? ?? ?? 48 8B 0C C8 48 85 C9 74 ?? 8B 81 ?? ?? ?? ??",
+      "purpose": "recover entity_list when the static RVA is stale",
+      "kind": "rip_relative",
+      "disp_offset": 3,
+      "instr_length": 7,
+      "hits_observed": 1
+    },
+    {
+      "name": "local_player",
+      "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ??",
+      "purpose": "recover local_player",
+      "kind": "rip_relative",
+      "disp_offset": 3,
+      "instr_length": 7,
+      "hits_observed": 1
+    },
+    {
+      "name": "health_writer",
+      "pattern": "89 81 ?? ?? ?? ?? C3",
+      "purpose": "locate the health field setter; the disp32 is the health offset",
+      "kind": "absolute",
+      "hits_observed": 2
+    }
+  ],
+  "history": [
+    {
+      "build": "1.0.0",
+      "timestamp": "2026-11-29T00:00:00Z",
+      "change": "initial capture"
+    }
+  ]
+}

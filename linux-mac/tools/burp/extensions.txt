@@ -1,0 +1,15 @@
+MCP Server
+JWT Editor
+JSON Web Tokens
+Param Miner
+Turbo Intruder
+Auth Analyzer
+Backslash Powered Scanner
+Active Scan++
+HTTP Request Smuggler
+Collaborator Everywhere
+Hackvertor
+Logger++
+JS Miner
+Retire.js
+Content Type Converter

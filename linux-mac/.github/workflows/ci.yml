@@ -1,0 +1,34 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  structure:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Structure check
+        shell: bash
+        run: bash scripts/verify.sh
+      - name: Validate JSON config
+        shell: bash
+        run: |
+          python3 -c "import json; json.load(open('opencode.json')); print('opencode.json valid')"
+      - name: Python syntax
+        shell: bash
+        run: |
+          python3 -m py_compile tools/ida/ida_batch.py
+          python3 -m py_compile tools/ida/find_refs.py
+          python3 -m py_compile tools/cheat/pattern-scan.py
+          python3 -m py_compile tools/mem/mem.py
+          python3 -m py_compile tools/burp/burp-scan.py
+      - name: C++ build (console)
+        shell: bash
+        run: bash tools/cheat/external-cheat/build.sh
